@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Hồ Sơ Ngôn Ngữ — Nhóm 4</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,500;1,600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-deep:#0A0F24;
+    --bg-deep-2:#160B2E;
+    --panel:#141A38;
+    --paper:#FBF9FF;
+    --paper-dim:#F1EDFC;
+    --ink:#171733;
+    --ink-soft:#5B5C7C;
+    --violet:#7C4DFF;
+    --violet-deep:#5B2FE0;
+    --violet-light:#C9BBFF;
+    --violet-wash:#EFEAFF;
+    --gold:#FFC857;
+    --gold-deep:#E6A800;
+    --rose:#FF5C77;
+    --rose-wash:#FFE3E7;
+    --green:#1FAE7A;
+    --green-wash:#DEF7EC;
+    --line:rgba(23,23,51,0.08);
+    --shadow-lg:0 30px 70px rgba(6,4,20,0.55);
+    --shadow-sm:0 8px 20px rgba(23,23,51,0.10);
+    --radius-xl:28px;
+    --radius-lg:20px;
+    --radius-md:14px;
+    --radius-sm:10px;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    min-height:100dvh;
+    font-family:'Be Vietnam Pro',sans-serif;
+    background:
+      radial-gradient(circle at 15% -10%, rgba(124,77,255,0.45), transparent 55%),
+      radial-gradient(circle at 105% 115%, rgba(255,200,87,0.16), transparent 45%),
+      linear-gradient(180deg, var(--bg-deep) 0%, var(--bg-deep-2) 100%);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:22px 14px;
+  }
+  .phone{
+    width:100%;
+    max-width:410px;
+    background:var(--paper);
+    border-radius:var(--radius-xl);
+    box-shadow:var(--shadow-lg);
+    border:7px solid #0A0E22;
+    position:relative;
+    overflow:hidden;
+    min-height:min(870px, 92dvh);
+    display:flex;
+    flex-direction:column;
+  }
+  .notch{
+    position:absolute;
+    top:10px; left:50%; transform:translateX(-50%);
+    width:84px; height:20px;
+    background:#0A0E22;
+    border-radius:12px;
+    z-index:30;
+  }
+  .statusbar{
+    height:40px;
+    flex:none;
+    background:var(--bg-deep-2);
+  }
+  .topbar{
+    flex:none;
+    background:linear-gradient(135deg, var(--violet-deep), var(--violet));
+    color:#fff;
+    padding:14px 18px 16px;
+    position:relative;
+  }
+  .topbar .row{
+    display:flex; align-items:center; justify-content:space-between;
+    font-family:'JetBrains Mono',monospace;
+    font-size:11.5px; letter-spacing:.04em;
+    opacity:.92; margin-bottom:10px;
+  }
+  .progress-track{
+    height:6px; background:rgba(255,255,255,0.25); border-radius:6px; overflow:hidden;
+  }
+  .progress-fill{
+    height:100%; background:var(--gold); border-radius:6px;
+    transition:width .4s ease;
+  }
+  .screen-scroll{
+    flex:1 1 auto;
+    overflow-y:auto;
+    -webkit-overflow-scrolling:touch;
+    padding:22px 20px 30px;
+  }
+  .screen-scroll::-webkit-scrollbar{width:0;}
+
+  /* ---------- shared type ---------- */
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:7px;
+    font-family:'JetBrains Mono',monospace;
+    font-size:11.5px; font-weight:700; letter-spacing:.09em;
+    color:var(--violet-deep); background:var(--violet-wash);
+    padding:5px 11px; border-radius:100px;
+    text-transform:uppercase;
+  }
+  .eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--violet-deep);}
+  h1.title{
+    font-size:28px; font-weight:900; line-height:1.15; color:var(--ink);
+    margin:14px 0 6px; letter-spacing:-.01em;
+  }
+  h2.subtitle{
+    font-size:15px; font-weight:600; color:var(--ink-soft);
+    margin:0 0 18px; line-height:1.5;
+  }
+  p.body-text{
+    font-size:15.5px; line-height:1.65; color:var(--ink); margin:0 0 14px;
+  }
+  .stamp{
+    position:absolute; top:16px; right:16px;
+    border:2px dashed rgba(255,255,255,0.75);
+    color:#fff; font-family:'JetBrains Mono',monospace;
+    font-size:10.5px; font-weight:700; letter-spacing:.08em;
+    padding:6px 10px; border-radius:8px;
+    transform:rotate(7deg);
+    text-transform:uppercase;
+  }
+  .stamp.dark{
+    border-color:var(--violet-deep); color:var(--violet-deep);
+  }
+
+  /* ---------- intro ---------- */
+  .meta-row{display:flex; gap:8px; flex-wrap:wrap; margin:16px 0 20px;}
+  .meta-pill{
+    font-family:'JetBrains Mono',monospace; font-size:12px; font-weight:600;
+    background:var(--paper-dim); color:var(--ink); border:1px solid var(--line);
+    padding:7px 11px; border-radius:100px;
+  }
+  .divider{height:1px; background:var(--line); margin:20px 0;}
+  .why-card{
+    background:var(--violet-wash); border-radius:var(--radius-md);
+    padding:16px 16px; margin:6px 0 20px;
+  }
+  .why-card p{margin:0; font-size:14.5px; line-height:1.65; color:var(--ink);}
+  .why-card .why-label{
+    font-weight:800; color:var(--violet-deep); font-size:12.5px;
+    letter-spacing:.05em; text-transform:uppercase; display:block; margin-bottom:8px;
+  }
+  .mission-list{list-style:none; margin:0 0 22px; padding:0;}
+  .mission-list li{
+    display:flex; gap:12px; align-items:flex-start;
+    padding:11px 0; border-bottom:1px solid var(--line);
+  }
+  .mission-list li:last-child{border-bottom:none;}
+  .m-num{
+    flex:none; width:30px; height:30px; border-radius:9px;
+    background:var(--ink); color:#fff; font-family:'JetBrains Mono',monospace;
+    font-weight:700; font-size:13px; display:flex; align-items:center; justify-content:center;
+  }
+  .m-info b{font-size:14.5px; color:var(--ink); display:block;}
+  .m-info span{font-size:13px; color:var(--ink-soft);}
+  .cta{
+    width:100%; border:none; cursor:pointer;
+    background:linear-gradient(135deg, var(--gold), var(--gold-deep));
+    color:#241300; font-family:'Be Vietnam Pro',sans-serif;
+    font-weight:800; font-size:15.5px; letter-spacing:.02em;
+    padding:16px 18px; border-radius:100px;
+    box-shadow:0 12px 24px rgba(230,168,0,0.35);
+    display:flex; align-items:center; justify-content:center; gap:8px;
+    transition:transform .12s ease;
+  }
+  .cta:active{transform:scale(.97);}
+  .cta.ghost{
+    background:transparent; color:var(--violet-deep); box-shadow:none;
+    border:2px solid var(--violet-deep); margin-top:10px;
+  }
+  .footer-credit{
+    text-align:center; font-size:11.5px; color:var(--ink-soft);
+    margin-top:18px; letter-spacing:.03em;
+  }
+
+  /* ---------- mission / case card ---------- */
+  .case-card{
+    background:#fff; border-radius:var(--radius-lg);
+    border:1px solid var(--line); box-shadow:var(--shadow-sm);
+    padding:16px 16px 18px; margin-bottom:16px;
+  }
+  .case-card .lead{font-size:13.5px; color:var(--ink-soft); margin:0 0 10px; line-height:1.5;}
+  .scenario-box{
+    background:var(--paper-dim); border-left:4px solid var(--violet);
+    border-radius:0 var(--radius-sm) var(--radius-sm) 0;
+    padding:12px 14px; font-size:14.5px; line-height:1.6; color:var(--ink);
+    margin-bottom:14px; font-style:italic;
+  }
+  .question-text{font-size:15.5px; font-weight:700; color:var(--ink); margin:0 0 14px;}
+
+  .item-block{margin-bottom:16px;}
+  .item-block:last-child{margin-bottom:4px;}
+  .item-text{
+    font-size:14px; line-height:1.55; color:var(--ink);
+    background:var(--paper-dim); border-radius:var(--radius-md) var(--radius-md) 0 0;
+    padding:12px 13px 10px; font-style:italic; border-bottom:2px dashed #fff;
+  }
+  .bucket-row{
+    display:flex; flex-wrap:wrap; gap:7px;
+    background:var(--paper-dim); border-radius:0 0 var(--radius-md) var(--radius-md);
+    padding:10px 11px 12px;
+  }
+  .bucket-pill{
+    font-family:'Be Vietnam Pro',sans-serif; font-size:12.5px; font-weight:700;
+    padding:8px 12px; border-radius:100px; border:1.5px solid var(--line);
+    background:#fff; color:var(--ink); cursor:pointer; line-height:1.2;
+    transition:all .12s ease;
+  }
+  .bucket-pill.selected{background:var(--violet); border-color:var(--violet); color:#fff;}
+  .bucket-pill.correct{background:var(--green); border-color:var(--green); color:#fff;}
+  .bucket-pill.wrong{background:var(--rose); border-color:var(--rose); color:#fff;}
+  .bucket-pill[disabled]{cursor:default;}
+  .item-note{
+    font-size:13px; line-height:1.55; color:var(--ink-soft);
+    background:var(--violet-wash); border-radius:var(--radius-sm);
+    padding:10px 12px; margin-top:6px;
+  }
+  .item-note b{color:var(--violet-deep);}
+  .item-icon{margin-right:5px; font-weight:900;}
+  .item-icon.ok{color:var(--green);}
+  .item-icon.no{color:var(--rose);}
+
+  .option-btn{
+    display:flex; align-items:center; gap:11px; width:100%;
+    text-align:left; background:#fff; border:1.5px solid var(--line);
+    border-radius:var(--radius-md); padding:13px 14px; margin-bottom:9px;
+    font-family:'Be Vietnam Pro',sans-serif; font-size:14.5px; font-weight:600; color:var(--ink);
+    cursor:pointer; transition:all .12s ease;
+  }
+  .option-btn .circle{
+    flex:none; width:19px; height:19px; border-radius:50%; border:2px solid var(--ink-soft);
+    position:relative;
+  }
+  .option-btn.selected{border-color:var(--violet); background:var(--violet-wash);}
+  .option-btn.selected .circle{border-color:var(--violet);}
+  .option-btn.selected .circle::after{
+    content:''; position:absolute; inset:3px; border-radius:50%; background:var(--violet);
+  }
+  .option-btn.correct{border-color:var(--green); background:var(--green-wash);}
+  .option-btn.correct .circle{border-color:var(--green);}
+  .option-btn.correct .circle::after{content:'';position:absolute;inset:3px;border-radius:50%;background:var(--green);}
+  .option-btn.wrong{border-color:var(--rose); background:var(--rose-wash);}
+  .option-btn.wrong .circle{border-color:var(--rose);}
+  .option-btn.wrong .circle::after{content:'';position:absolute;inset:3px;border-radius:50%;background:var(--rose);}
+  .option-btn[disabled]{cursor:default;}
+
+  .summary-box{
+    font-size:13px; line-height:1.6; color:var(--ink-soft);
+    background:var(--paper-dim); border-radius:var(--radius-sm);
+    padding:11px 13px; margin-top:4px;
+  }
+  .summary-box b{color:var(--ink);}
+
+  .feedback-banner{
+    display:flex; align-items:center; gap:9px;
+    font-weight:800; font-size:14.5px; padding:12px 14px;
+    border-radius:var(--radius-md); margin:14px 0 10px;
+  }
+  .feedback-banner.correct{background:var(--green-wash); color:#0E7A54;}
+  .feedback-banner.incorrect{background:var(--rose-wash); color:#C41E3A;}
+  .feedback-text{
+    font-size:14px; line-height:1.65; color:var(--ink); margin:0 0 16px;
+  }
+
+  .helper-text{font-size:12.5px; color:var(--ink-soft); text-align:center; margin-top:6px;}
+  .btn-disabled{opacity:.45; pointer-events:none;}
+
+  /* ---------- result ---------- */
+  .score-wrap{text-align:center; margin:8px 0 6px;}
+  .score-num{font-size:56px; font-weight:900; color:var(--ink); line-height:1;}
+  .score-den{font-size:20px; font-weight:700; color:var(--ink-soft);}
+  .band-badge{
+    display:inline-block; margin-top:10px; padding:7px 16px; border-radius:100px;
+    font-weight:800; font-size:13.5px; letter-spacing:.04em; text-transform:uppercase;
+  }
+  .assess-text{font-size:14.5px; line-height:1.65; color:var(--ink); text-align:center; margin:14px 0 20px;}
+  .section-label{
+    font-size:12.5px; font-weight:800; letter-spacing:.07em; text-transform:uppercase;
+    color:var(--violet-deep); margin:0 0 10px;
+  }
+  .suggestion-list{list-style:none; margin:0 0 20px; padding:0;}
+  .suggestion-list li{
+    font-size:13.5px; line-height:1.55; color:var(--ink);
+    background:var(--paper-dim); border-radius:var(--radius-sm);
+    padding:10px 12px; margin-bottom:8px;
+  }
+  .thanks-box{
+    background:var(--panel); color:#EDEBFF; border-radius:var(--radius-lg);
+    padding:18px 17px; margin:6px 0 16px;
+  }
+  .thanks-box .section-label{color:var(--violet-light);}
+  .thanks-box p{font-size:13.5px; line-height:1.65; margin:0;}
+  .quote-card{
+    background:linear-gradient(135deg, var(--violet-deep), var(--violet));
+    border-radius:var(--radius-lg); padding:22px 19px; position:relative;
+    margin-bottom:10px;
+  }
+  .quote-card p.quote{
+    font-size:16px; font-style:italic; font-weight:600; color:#fff; line-height:1.6; margin:0 0 10px;
+  }
+  .quote-card p.sig{
+    font-size:12px; color:var(--violet-light); font-weight:700; margin:0; letter-spacing:.03em;
+  }
+  .quote-mark{position:absolute; top:8px; left:14px; font-size:44px; color:rgba(255,255,255,0.18); font-weight:900; font-family:Georgia,serif;}
+
+  @media (prefers-reduced-motion: reduce){
+    *{transition:none !important; animation:none !important;}
+  }
+  .fade-in{animation:fadeIn .35s ease both;}
+  @keyframes fadeIn{from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:translateY(0);}}
+</style>
+</head>
+<body>
+  <div class="phone">
+    <div class="notch"></div>
+    <div class="statusbar"></div>
+    <div id="topbar-slot"></div>
+    <div class="screen-scroll" id="app"></div>
+  </div>
+
+<script>
+(function(){
+
+  var MISSIONS = [
+    {
+      id:1, kind:'match', tag:'HỒ SƠ 01', title:'Ghép hồ sơ',
+      lead:'Đọc 3 trích đoạn hồ sơ bên dưới. Với mỗi hồ sơ, chạm chọn ĐÚNG MỘT nhãn phù hợp nhất ở hàng bên dưới.',
+      items:[
+        {id:'m1a', text:'“Bé A phát âm ngọng nhiều âm, nói lắp — nhưng khi được hỏi con thích chơi gì, bé trả lời đúng ý, đúng ngữ pháp và hiểu hết lời cô giáo.”', correct:'speech',
+         explain:'Bé A vẫn <b>hiểu và diễn đạt ý đúng</b> — khó khăn chỉ nằm ở khâu tạo âm thanh (phát âm, độ trôi chảy). Đây đúng nghĩa là <b>Rối loạn LỜI NÓI</b> (Speech Disorder), không phải rối loạn ngôn ngữ.'},
+        {id:'m1b', text:'“Bé B 3 tuổi, nói được ít từ hơn bạn cùng lứa, nhưng vẫn đi đúng trình tự bập bẹ → từ đơn → từ đôi, chỉ chậm hơn về tốc độ.”', correct:'delay',
+         explain:'Bé B phát triển <b>đúng trình tự</b>, chỉ chậm hơn về tốc độ — dấu hiệu điển hình của <b>Chậm phát triển ngôn ngữ</b> (Language Delay), phần lớn có thể "bắt kịp" nếu được kích thích đúng cách, không cần can thiệp chuyên sâu kéo dài.'},
+        {id:'m1c', text:'“Bé C phát âm rõ ràng nhưng không hiểu câu hỏi 2 bước, nói câu thiếu chủ ngữ/vị ngữ, vốn từ rất nghèo so với tuổi.”', correct:'language',
+         explain:'Bé C phát âm <b>rõ</b> (không phải vấn đề tạo âm) nhưng khó khăn ở tầng <b>ý nghĩa và cấu trúc</b> — hiểu và diễn đạt. Đây chính là <b>Rối loạn NGÔN NGỮ</b> theo DSM-5-TR.'}
+      ],
+      buckets:[
+        {id:'speech', label:'Rối loạn LỜI NÓI'},
+        {id:'delay', label:'CHẬM phát triển NN'},
+        {id:'language', label:'Rối loạn NGÔN NGỮ'}
+      ],
+      summary:'<b>Mẹo phân biệt:</b> "Lời nói" hỏi trẻ có TẠO ÂM được không; "Ngôn ngữ" hỏi trẻ có HIỂU/DIỄN ĐẠT Ý được không; "Chậm" hỏi trẻ có ĐÚNG TRÌNH TỰ, chỉ chậm hơn không.',
+      reviewHint:'Phần B — mục 1.2 (Phân biệt Rối loạn ngôn ngữ – Rối loạn lời nói – Chậm phát triển ngôn ngữ)'
+    },
+    {
+      id:2, kind:'choice', tag:'HỒ SƠ 02', title:'Chẩn đoán nhanh',
+      lead:'Đọc trích ca lâm sàng sau, sau đó chọn phân loại phù hợp nhất:',
+      scenario:'Bé M., 4 tuổi 2 tháng. Khi cô giáo nói: “Con cất ba lô vào tủ rồi đi rửa tay để ăn bánh”, bé M. đứng ngơ ngác hoặc đeo nguyên ba lô chạy vào bàn ăn. Bé chỉ nói được vài từ đơn như “ú nước”, “tè”, và hay dùng “cái này / cái kia” để gọi tên đồ vật.',
+      question:'Theo cách phân loại dựa trên thành phần ngôn ngữ, đây là biểu hiện của dạng nào?',
+      options:[
+        {id:'receptive', label:'Rối loạn ngôn ngữ TIẾP NHẬN'},
+        {id:'expressive', label:'Rối loạn ngôn ngữ DIỄN ĐẠT'},
+        {id:'mixed', label:'Rối loạn HỖN HỢP tiếp nhận – diễn đạt'}
+      ],
+      correct:'mixed',
+      feedback:{
+        mixed:'<b>Chính xác!</b> Bé M. có cả hai dấu hiệu: không hiểu chỉ dẫn đa bước <i>(tiếp nhận)</i> và vốn từ nghèo, dùng từ mơ hồ, nói từ đơn rút gọn <i>(diễn đạt)</i>. Khi cả hai chiều cùng bị ảnh hưởng, đây là dạng <b>Hỗn hợp tiếp nhận – diễn đạt</b> — tổn thương sâu rộng nhất trong 3 dạng.',
+        receptive:'Chưa đủ. Đúng là bé M. có dấu hiệu tiếp nhận (không hiểu chỉ dẫn đa bước), nhưng bé còn khó khăn rõ rệt ở chiều <b>diễn đạt</b> (vốn từ nghèo, chỉ nói "ú nước", "tè", dùng từ mơ hồ). Vì cả hai chiều đều bị ảnh hưởng, đáp án đúng là <b>Hỗn hợp</b>.',
+        expressive:'Chưa đủ. Đúng là bé M. diễn đạt kém (vốn từ nghèo, từ mơ hồ), nhưng bé còn <b>không hiểu</b> được chỉ dẫn đa bước của cô giáo — dấu hiệu tiếp nhận. Vì cả hai chiều đều bị ảnh hưởng, đáp án đúng là <b>Hỗn hợp</b>.'
+      },
+      reviewHint:'Phần B — mục 2.1 (Phân loại theo thành phần: tiếp nhận – diễn đạt – hỗn hợp)'
+    },
+    {
+      id:3, kind:'match', tag:'HỒ SƠ 03', title:'Xếp nguyên nhân',
+      lead:'Mỗi "manh mối" dưới đây thuộc nhóm nguyên nhân nào? Chạm chọn nhãn phù hợp cho từng manh mối.',
+      items:[
+        {id:'m3a', text:'Trẻ có bất thường ở vùng Broca – Wernicke; gia đình từng có người chậm nói.', correct:'genetic',
+         explain:'Thuộc nhóm <b>Sinh học – Di truyền</b>: bất thường cấu trúc não vùng ngôn ngữ và yếu tố di truyền gia đình.'},
+        {id:'m3b', text:'Trẻ từng bị ngạt khi sinh, sinh non nhẹ cân, có tiền sử xuất huyết não thất.', correct:'medical',
+         explain:'Thuộc nhóm <b>Bệnh lý</b> (sản khoa – thần kinh): biến chứng quanh thời điểm sinh trực tiếp ảnh hưởng vùng não phụ trách ngôn ngữ.'},
+        {id:'m3c', text:'Trẻ được chẩn đoán Rối loạn phổ tự kỷ kèm theo chậm phát triển ngôn ngữ rõ rệt.', correct:'comorbid',
+         explain:'Thuộc nhóm <b>Đồng diễn phát triển thần kinh</b>: rối loạn ngôn ngữ xuất hiện cùng một tình trạng phát triển thần kinh khác đã được chẩn đoán (ở đây là tự kỷ).'},
+        {id:'m3d', text:'Trẻ ít được trò chuyện cùng người lớn, xem màn hình thụ động nhiều giờ mỗi ngày.', correct:'environment',
+         explain:'Thuộc nhóm <b>Môi trường</b>: không phải nguyên nhân sinh học trực tiếp, nhưng hạn chế cơ hội não bộ thực hành giải mã và mã hoá ngôn ngữ.'}
+      ],
+      buckets:[
+        {id:'genetic', label:'Sinh học – Di truyền'},
+        {id:'medical', label:'Bệnh lý'},
+        {id:'comorbid', label:'Đồng diễn thần kinh'},
+        {id:'environment', label:'Môi trường'}
+      ],
+      summary:'<b>Lưu ý học thuật:</b> phần lớn ca Rối loạn Ngôn ngữ Phát triển (DLD) thực tế KHÔNG xác định được nguyên nhân cụ thể (vô căn – idiopathic).',
+      reviewHint:'Phần B — mục 3 (Bốn nhóm nguyên nhân gây rối loạn ngôn ngữ)'
+    },
+    {
+      id:4, kind:'choice', tag:'HỒ SƠ 04', title:'Tình huống lớp học',
+      lead:'Ứng dụng thực tế — bạn là giáo viên đứng lớp:',
+      scenario:'Lớp mầm non hoà nhập của bạn khá đông, có một trẻ rối loạn ngôn ngữ hỗn hợp. Khi bạn nói: “Con cất đồ chơi, xếp hàng rồi ra sân”, trẻ đứng yên không phản ứng rồi bắt đầu ăn vạ. Lúc này không có giáo viên giáo dục đặc biệt hỗ trợ riêng.',
+      question:'Bạn nên ưu tiên làm gì đầu tiên?',
+      options:[
+        {id:'louder', label:'Nhắc lại nguyên câu, nói to và chậm hơn'},
+        {id:'chunk', label:'Chia lệnh thành từng bước nhỏ, kèm hình ảnh/cử chỉ, chỉ đưa bước tiếp theo khi trẻ xong bước trước'},
+        {id:'repeat', label:'Yêu cầu trẻ nhắc lại đúng câu trước khi được giúp'},
+        {id:'ignore', label:'Tạm thời bỏ qua, đợi giờ đón để trao đổi riêng với phụ huynh'}
+      ],
+      correct:'chunk',
+      feedback:{
+        chunk:'<b>Chính xác!</b> Chia nhỏ chỉ dẫn thành từng bước đơn giản, kèm hỗ trợ hình ảnh/cử chỉ, đúng nguyên tắc hỗ trợ Tầng 1 trong mô hình đa tầng (RTI/MTSS) — hoàn toàn khả thi cho giáo viên phổ thông ngay trong hoạt động lớp học thường ngày, không cần tách trẻ ra riêng.',
+        louder:'Chưa phù hợp. Khó khăn của trẻ không nằm ở việc <b>nghe không rõ</b>, mà ở khả năng <b>xử lý</b> chỉ dẫn nhiều bước cùng lúc (trí nhớ làm việc thính giác – ngôn ngữ). Nói to hơn không giải quyết được gốc rễ khó khăn này.',
+        repeat:'Chưa phù hợp. Yêu cầu trẻ nói đúng ngữ pháp mới được giúp sẽ tạo thêm áp lực và cảm giác bất lực trong giao tiếp — đi ngược nguyên tắc can thiệp là <b>giảm</b> bất lực giao tiếp, dễ khiến hành vi thách thức tăng thêm.',
+        ignore:'Chưa phù hợp. Bỏ lỡ đúng thời điểm trẻ cần hỗ trợ nhất khiến trẻ tiếp tục bế tắc trong giao tiếp ngay lúc này, đi ngược nguyên tắc can thiệp sớm và hỗ trợ ngay trong môi trường tự nhiên hằng ngày.'
+      },
+      reviewHint:'Phần B — mục 5.5 và Phần C (Chiến lược hỗ trợ trẻ trong lớp học hoà nhập)'
+    },
+    {
+      id:5, kind:'bool', tag:'HỒ SƠ 05', title:'Sự thật hay hiểu lầm?',
+      lead:'Nhận định sau đây ĐÚNG hay SAI?',
+      scenario:'“Cho trẻ rối loạn ngôn ngữ dùng bảng giao tiếp bằng hình ảnh (PECS/AAC) sẽ khiến trẻ ỷ lại, lười nói và chậm phát triển lời nói tự nhiên hơn.”',
+      question:'Nhận định trên đúng hay sai?',
+      options:[
+        {id:'true', label:'ĐÚNG — AAC/PECS làm trẻ lười nói'},
+        {id:'false', label:'SAI — đây là một hiểu lầm phổ biến'}
+      ],
+      correct:'false',
+      feedback:{
+        false:'<b>Chính xác, đây là một hiểu lầm phổ biến!</b> Nghiên cứu tổng quan (Charlop-Christy và cộng sự, 2002) cho thấy AAC/PECS không cản trở mà còn có thể <b>thúc đẩy</b> lời nói tự phát xuất hiện — vì trẻ giảm được sự bất lực trong giao tiếp và có nền tảng ý định giao tiếp rõ ràng hơn để chuyển sang lời nói khi sẵn sàng.',
+        true:'Chưa chính xác — đây thực chất là một <b>hiểu lầm phổ biến</b>. Nghiên cứu tổng quan (Charlop-Christy và cộng sự, 2002) cho thấy AAC/PECS không cản trở mà còn có thể thúc đẩy lời nói tự phát, vì trẻ giảm bất lực trong giao tiếp và có nền tảng ý định giao tiếp rõ ràng hơn.'
+      },
+      reviewHint:'Phần B — mục 5.2 và Phần E câu 4 (Vai trò của AAC/PECS)'
+    }
+  ];
+
+  var MAX_PER_MISSION = 2;
+  var TOTAL_MAX = MISSIONS.length * MAX_PER_MISSION;
+
+  var state = {
+    screen:'intro',
+    current:0,
+    scores:[],
+    startTime:null,
+    timerHandle:null,
+    elapsed:0,
+    draftAssign:{},
+    draftSelect:null,
+    submitted:false
+  };
+
+  var app = document.getElementById('app');
+  var topbarSlot = document.getElementById('topbar-slot');
+
+  function esc(s){ return s; } // content is author-controlled, no user input to escape
+
+  function fmtTime(sec){
+    var m = Math.floor(sec/60), s = sec%60;
+    return (m<10?'0':'')+m+':'+(s<10?'0':'')+s;
+  }
+
+  function startTimer(){
+    state.startTime = Date.now();
+    if(state.timerHandle) clearInterval(state.timerHandle);
+    state.timerHandle = setInterval(function(){
+      state.elapsed = Math.floor((Date.now()-state.startTime)/1000);
+      var chip = document.getElementById('timerChip');
+      if(chip) chip.textContent = '⏱ ' + fmtTime(state.elapsed);
+    }, 500);
+  }
+  function stopTimer(){ if(state.timerHandle) clearInterval(state.timerHandle); }
+
+  /* ---------------- INTRO ---------------- */
+  function renderTopbarNone(){ topbarSlot.innerHTML=''; }
+
+  function renderIntro(){
+    renderTopbarNone();
+    var missionRows = MISSIONS.map(function(m,i){
+      return '<li><div class="m-num">'+(i+1)+'</div><div class="m-info"><b>'+m.title+'</b><span>'+m.lead.replace(/<[^>]+>/g,'').slice(0,58)+'…</span></div></li>';
+    }).join('');
+
+    app.innerHTML =
+      '<div class="fade-in" style="position:relative;">'+
+        '<span class="stamp dark">HỒ SƠ MẬT · N4</span>'+
+        '<span class="eyebrow"><span class="dot"></span>KHOA GIÁO DỤC ĐẶC BIỆT · NHÓM 4</span>'+
+        '<h1 class="title">Nhiệm vụ: Giải Mã Ngôn Ngữ</h1>'+
+        '<h2 class="subtitle">Trẻ Rối loạn Ngôn ngữ — 5 thử thách dành cho người nghe, trước khi bước vào phần hỏi đáp.</h2>'+
+
+        '<p class="body-text">Bạn sắp khoác vai một <b>chuyên viên ngôn ngữ trẻ em tập sự</b>, vừa nhận hồ sơ ca đầu tiên trong sự nghiệp: <b>bé M., 4 tuổi 2 tháng</b>. Mỗi nhiệm vụ dưới đây là một dạng thử thách khác nhau — ghép hồ sơ, chẩn đoán nhanh, xếp nguyên nhân, xử lý tình huống lớp học thật và một pha "bắt lỗi hiểu lầm". Không nhiệm vụ nào là trắc nghiệm nhàm chán.</p>'+
+
+        '<div class="meta-row">'+
+          '<span class="meta-pill">⏱ ~5 phút</span>'+
+          '<span class="meta-pill">🎯 5 nhiệm vụ</span>'+
+          '<span class="meta-pill">📊 thang điểm 10</span>'+
+        '</div>'+
+
+        '<div class="why-card"><span class="why-label">Vì sao nhóm 4 làm mini game này?</span>'+
+        '<p>Rối loạn ngôn ngữ là một trong những rối loạn phát triển phổ biến nhất ở trẻ em — nhưng lại dễ bị bỏ qua nhất, vì trẻ vẫn chạy nhảy, vẫn "nhìn ổn" như bao bạn khác. Cách nhớ một kiến thức tốt nhất không phải là nghe qua slide, mà là được <b>đặt vào tình huống thật</b> và tự đưa ra quyết định — như một giáo viên, một chuyên viên trị liệu vẫn làm mỗi ngày.</p></div>'+
+
+        '<div class="section-label">Sơ bộ 5 nhiệm vụ</div>'+
+        '<ul class="mission-list">'+missionRows+'</ul>'+
+
+        '<button class="cta" data-action="start">Bắt đầu nhiệm vụ →</button>'+
+        '<div class="footer-credit">Trường ĐHSP TP.HCM · Khoa Giáo dục Đặc biệt · Nhóm 4</div>'+
+      '</div>';
+  }
+
+  /* ---------------- TOPBAR for missions ---------------- */
+  function renderTopbarMission(){
+    var idx = state.current;
+    var pct = Math.round(((idx)/MISSIONS.length)*100);
+    topbarSlot.innerHTML =
+      '<div class="topbar">'+
+        '<div class="row"><span>NHIỆM VỤ '+(idx+1)+' / '+MISSIONS.length+'</span><span id="timerChip">⏱ '+fmtTime(state.elapsed)+'</span></div>'+
+        '<div class="progress-track"><div class="progress-fill" style="width:'+pct+'%"></div></div>'+
+      '</div>';
+  }
+
+  /* ---------------- MISSION RENDER ---------------- */
+  function renderMission(){
+    var m = MISSIONS[state.current];
+    state.draftAssign = {};
+    state.draftSelect = null;
+    state.submitted = false;
+    renderTopbarMission();
+    renderMissionBody(m);
+  }
+
+  function allAssigned(m){
+    for(var i=0;i<m.items.length;i++){ if(!state.draftAssign[m.items[i].id]) return false; }
+    return true;
+  }
+
+  function renderMissionBody(m){
+    var html = '<div class="fade-in">';
+    html += '<span class="eyebrow"><span class="dot"></span>'+m.tag+'</span>';
+    html += '<h1 class="title" style="font-size:23px;margin-top:12px;">'+m.title+'</h1>';
+    html += '<div class="case-card">';
+    html += '<p class="lead">'+m.lead+'</p>';
+
+    if(m.scenario){
+      html += '<div class="scenario-box">'+m.scenario+'</div>';
+    }
+    if(m.question){
+      html += '<p class="question-text">'+m.question+'</p>';
+    }
+
+    if(m.kind === 'match'){
+      m.items.forEach(function(item){
+        var assigned = state.draftAssign[item.id];
+        html += '<div class="item-block">';
+        html += '<div class="item-text">'+item.text+'</div>';
+        html += '<div class="bucket-row">';
+        m.buckets.forEach(function(b){
+          var cls = 'bucket-pill';
+          var dis = state.submitted ? ' disabled' : '';
+          if(state.submitted){
+            if(b.id === item.correct) cls += ' correct';
+            else if(assigned === b.id && assigned !== item.correct) cls += ' wrong';
+          } else if(assigned === b.id){
+            cls += ' selected';
+          }
+          html += '<button class="'+cls+'"'+dis+' data-action="assign" data-item="'+item.id+'" data-bucket="'+b.id+'">'+b.label+'</button>';
+        });
+        html += '</div>';
+        if(state.submitted){
+          html += '<div class="item-note"><span class="item-icon '+(assigned===item.correct?'ok':'no')+'">'+(assigned===item.correct?'✓':'✕')+'</span>'+item.explain+'</div>';
+        }
+        html += '</div>';
+      });
+      if(state.submitted){
+        html += '<div class="summary-box">'+m.summary+'</div>';
+      }
+    } else {
+      // choice or bool
+      m.options.forEach(function(opt){
+        var cls = 'option-btn';
+        var dis = state.submitted ? ' disabled' : '';
+        if(state.submitted){
+          if(opt.id === m.correct) cls += ' correct';
+          else if(state.draftSelect === opt.id) cls += ' wrong';
+        } else if(state.draftSelect === opt.id){
+          cls += ' selected';
+        }
+        html += '<button class="'+cls+'"'+dis+' data-action="select-option" data-value="'+opt.id+'"><span class="circle"></span>'+opt.label+'</button>';
+      });
+    }
+
+    html += '</div>'; // case-card
+
+    if(state.submitted){
+      var isCorrect;
+      if(m.kind === 'match'){ isCorrect = correctCountMatch(m) === m.items.length; }
+      else { isCorrect = state.draftSelect === m.correct; }
+
+      html += '<div class="feedback-banner '+(isCorrect?'correct':'incorrect')+'">'+(isCorrect?'✓ Chính xác hoàn toàn!':'✕ Chưa hoàn toàn chính xác')+'</div>';
+
+      if(m.kind !== 'match'){
+        var fb = m.feedback[state.draftSelect] || m.feedback[m.correct];
+        html += '<p class="feedback-text">'+fb+'</p>';
+      }
+
+      html += '<button class="cta" data-action="next">'+(state.current===MISSIONS.length-1 ? 'Xem kết quả →' : 'Nhiệm vụ tiếp theo →')+'</button>';
+    } else {
+      var ready = (m.kind==='match') ? allAssigned(m) : (state.draftSelect !== null);
+      html += '<button class="cta '+(ready?'':'btn-disabled')+'" data-action="submit">Nộp hồ sơ</button>';
+      if(!ready){ html += '<div class="helper-text">'+(m.kind==='match' ? 'Hãy gán nhãn cho tất cả các mục trước khi nộp.' : 'Hãy chọn một đáp án trước khi nộp.')+'</div>'; }
+    }
+
+    html += '</div>';
+    app.innerHTML = html;
+  }
+
+  function correctCountMatch(m){
+    var c = 0;
+    m.items.forEach(function(it){ if(state.draftAssign[it.id] === it.correct) c++; });
+    return c;
+  }
+
+  /* ---------------- RESULT ---------------- */
+  var BANDS = [
+    {min:9, label:'XUẤT SẮC', color:'var(--green)', bg:'var(--green-wash)', text:'Bạn không chỉ nắm chắc khái niệm mà còn biết cách ứng dụng vào tình huống thực tế lớp học — đúng tinh thần của một nhà giáo dục đặc biệt tương lai.'},
+    {min:7, label:'TỐT', color:'var(--violet-deep)', bg:'var(--violet-wash)', text:'Bạn nắm khá chắc nội dung cốt lõi và đã bắt đầu vận dụng tốt vào tình huống thực tế. Chỉ còn vài chi tiết nhỏ cần soi kỹ lại.'},
+    {min:5, label:'KHÁ', color:'var(--gold-deep)', bg:'#FFF3DA', text:'Bạn hiểu được phần khung kiến thức nhưng vẫn còn nhầm lẫn ở một số điểm dễ gây hiểu sai. Xem lại phần gợi ý bên dưới nhé.'},
+    {min:3, label:'TRUNG BÌNH', color:'#B5590C', bg:'#FFE9D6', text:'Bạn đã có nền tảng ban đầu, nhưng cần ôn lại các khái niệm cốt lõi để tránh nhầm lẫn giữa các dạng rối loạn.'},
+    {min:0, label:'CẦN CỐ GẮNG', color:'var(--rose)', bg:'var(--rose-wash)', text:'Đừng lo — đây là nội dung khá "dễ nhầm" ngay cả với người mới học. Hãy dành thêm chút thời gian đọc lại Phần B trước buổi thuyết trình.'}
+  ];
+
+  function renderResult(){
+    stopTimer();
+    renderTopbarNone();
+    var total = state.scores.reduce(function(a,b){return a+b;},0);
+    var band = BANDS.find(function(b){ return total >= b.min; });
+
+    var suggestions = [];
+    state.scores.forEach(function(sc, i){
+      if(sc < MAX_PER_MISSION){
+        suggestions.push(MISSIONS[i].tag+' · '+MISSIONS[i].reviewHint);
+      }
+    });
+
+    var totalDisplay = (Math.round(total*10)/10);
+    if(Math.floor(totalDisplay) === totalDisplay) totalDisplay = totalDisplay.toFixed(0);
+    else totalDisplay = totalDisplay.toFixed(1);
+
+    var html = '<div class="fade-in" style="position:relative;">';
+    html += '<span class="stamp dark">HỒ SƠ HOÀN TẤT</span>';
+    html += '<span class="eyebrow"><span class="dot"></span>KẾT QUẢ NHIỆM VỤ</span>';
+    html += '<div class="score-wrap"><span class="score-num">'+totalDisplay+'</span><span class="score-den">/10</span><br>';
+    html += '<span class="band-badge" style="color:'+band.color+';background:'+band.bg+'">'+band.label+'</span></div>';
+    html += '<p class="assess-text">'+band.text+'</p>';
+    html += '<p class="helper-text" style="margin-bottom:18px;">Hoàn thành trong '+fmtTime(state.elapsed)+'</p>';
+
+    if(suggestions.length){
+      html += '<div class="section-label">Gợi ý bổ sung kiến thức</div>';
+      html += '<ul class="suggestion-list">'+suggestions.map(function(s){return '<li>📖 '+s+'</li>';}).join('')+'</ul>';
+    } else {
+      html += '<div class="section-label">Gợi ý đào sâu thêm</div>';
+      html += '<ul class="suggestion-list"><li>📚 Cả 5 hồ sơ đều chính xác — thử đọc thêm Phần D (tài liệu APA) và Phần E (câu hỏi phản biện) để sẵn sàng cho phần hỏi đáp!</li></ul>';
+    }
+
+    html += '<div class="thanks-box"><div class="section-label">Lời cảm ơn</div>'+
+      '<p>Cảm ơn bạn đã dành thời gian đồng hành cùng Nhóm 4 qua từng nhiệm vụ. Mỗi lượt lựa chọn hôm nay cũng là một lần luyện tư duy của một nhà giáo dục — quan sát kỹ, hiểu đúng và đáp ứng đúng nhu cầu của trẻ.</p></div>';
+
+    html += '<div class="quote-card"><span class="quote-mark">“</span>'+
+      '<p class="quote">Im lặng của một đứa trẻ hiếm khi là sự từ chối giao tiếp — thường đó là một tiếng gọi chưa tìm được hình hài của ngôn từ. Hiểu đúng, can thiệp sớm, đồng hành đúng cách, chính là cách chúng ta trả lại cho các em tiếng nói của chính mình.</p>'+
+      '<p class="sig">— Nhóm 4, Trẻ Rối loạn Ngôn ngữ</p></div>';
+
+    html += '<button class="cta ghost" data-action="restart">Chơi lại từ đầu</button>';
+    html += '<div class="footer-credit">Trường ĐHSP TP.HCM · Khoa Giáo dục Đặc biệt · Nhóm 4</div>';
+    html += '</div>';
+
+    app.innerHTML = html;
+  }
+
+  /* ---------------- ACTIONS ---------------- */
+  function startGame(){
+    state.screen='mission'; state.current=0; state.scores=[]; state.elapsed=0;
+    startTimer();
+    renderMission();
+  }
+
+  function submitMission(){
+    var m = MISSIONS[state.current];
+    state.submitted = true;
+    var score;
+    if(m.kind === 'match'){
+      var c = correctCountMatch(m);
+      score = Math.round((c/m.items.length)*MAX_PER_MISSION*2)/2;
+    } else {
+      score = (state.draftSelect === m.correct) ? MAX_PER_MISSION : 0;
+    }
+    state.scores[state.current] = score;
+    renderMissionBody(m);
+  }
+
+  function nextMission(){
+    if(state.current < MISSIONS.length-1){
+      state.current++;
+      renderMission();
+    } else {
+      state.screen='result';
+      renderResult();
+    }
+  }
+
+  function restart(){
+    state.screen='intro'; state.current=0; state.scores=[]; state.elapsed=0;
+    stopTimer();
+    renderIntro();
+  }
+
+  document.getElementById('app').addEventListener('click', function(e){
+    var btn = e.target.closest('[data-action]');
+    if(!btn) return;
+    var action = btn.getAttribute('data-action');
+    if(action === 'start'){ startGame(); }
+    else if(action === 'assign'){
+      if(state.submitted) return;
+      var item = btn.getAttribute('data-item');
+      var bucket = btn.getAttribute('data-bucket');
+      state.draftAssign[item] = bucket;
+      renderMissionBody(MISSIONS[state.current]);
+    }
+    else if(action === 'select-option'){
+      if(state.submitted) return;
+      state.draftSelect = btn.getAttribute('data-value');
+      renderMissionBody(MISSIONS[state.current]);
+    }
+    else if(action === 'submit'){ submitMission(); }
+    else if(action === 'next'){ nextMission(); }
+    else if(action === 'restart'){ restart(); }
+  });
+
+  renderIntro();
+})();
+</script>
+</body>
+</html>
